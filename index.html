@@ -3353,12 +3353,11 @@
             <li><a class="pager-link" href="#s09" data-sec="10" aria-label="Sección 11: Barreras de compra">11</a></li>
             <li><a class="pager-link" href="#s10" data-sec="11" aria-label="Sección 12: Recomendación">12</a></li>
             <li><a class="pager-link" href="#s11" data-sec="12" aria-label="Sección 13: Mensaje">13</a></li>
-            <li><a class="pager-link" href="#s12" data-sec="13" aria-label="Sección 14: Lecturas de negocio">14</a></li>
           </ol>
           <div class="pager-mobile">
             <button type="button" class="pager-step" id="pagerPrev" aria-label="Sección anterior">←</button>
             <button type="button" class="pager-toggle" id="pagerToggle" aria-expanded="false" aria-controls="pagerMenu">
-              Sección <span class="num" id="pagerMobileNum">01</span> / 14
+              Sección <span class="num" id="pagerMobileNum">01</span> / 13
             </button>
             <button type="button" class="pager-step" id="pagerNext" aria-label="Sección siguiente">→</button>
           </div>
@@ -3473,7 +3472,7 @@
               <span class="kpi-delta num" id="kpiBench3" hidden></span>
             </div>
           </div>
-          <p class="scroll-cue">Desplázate o pulsa J / K para recorrer las 14 secciones ↓</p>
+          <p class="scroll-cue">Desplázate o pulsa J / K para recorrer las 13 secciones ↓</p>
         </div>
       </div>
     </section>
@@ -3894,7 +3893,7 @@
       </div>
     </section>
     <!-- 13 · LECTURAS DE NEGOCIO Y TABLA POR SEGMENTO -->
-    <section class="spread spread--compact" id="s12" aria-labelledby="h12" data-sec-index="13" data-reveal>
+    <section class="spread spread--compact" id="s12" aria-labelledby="h12" data-sec-index="13" data-reveal hidden>
       <div class="spread-container">
         <div class="spread-grid">
           <div class="page-full">
@@ -5090,8 +5089,7 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
         { id: 's08', num: '10', short: 'Posicionamiento e intención de compra', folioL: '066', folioR: '067' },
         { id: 's09', num: '11', short: 'Barreras de compra', folioL: '074', folioR: '075' },
         { id: 's10', num: '12', short: 'Recomendación', folioL: '082', folioR: '083' },
-        { id: 's11', num: '13', short: 'Mensaje', folioL: '090', folioR: '091' },
-        { id: 's12', num: '14', short: 'Lecturas de negocio', folioL: '098', folioR: '099' }
+        { id: 's11', num: '13', short: 'Mensaje', folioL: '090', folioR: '091' }
       ],
       palette: ['var(--violet)', 'var(--vermilion)', 'var(--magenta)', 'var(--ink)', 'var(--neutral-data)'],
       copy: {},
@@ -9832,14 +9830,11 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
         host.innerHTML = '<article class="read-card is-warn"><span class="micro-upper">Sin base suficiente</span><h3 class="h3-sub">La vista activa deja muy pocas respuestas</h3><p>Quita algún filtro para volver a ver las conclusiones.</p></article>';
         return;
       }
-      const thin = rows.length < 30
-        ? `<article class="read-card is-warn"><span class="micro-upper">Base corta</span><h3 class="h3-sub">Lee estas cifras con cautela</h3><p>La vista activa deja ${fmt(rows.length)} encuestados: los porcentajes son exactos, pero una sola respuesta mueve varios puntos. Sirven para orientar, no para decidir.</p></article>`
-        : '';
       host.innerHTML = cards.map((c, i) => `<article class="read-card${c.w ? ' is-warn' : ''}">
           <span class="micro-upper">Lectura ${i + 1}</span>
           <h3 class="h3-sub">${c.h}</h3>
           <p>${c.p}</p>
-        </article>`).join('') + thin;
+        </article>`).join('');
     }
 
     /* ── Estados sin datos (cargando, hoja caída, vista vacía) ─────── */
