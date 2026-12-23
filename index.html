@@ -3210,6 +3210,30 @@
     body.pdf-mode .pv-line .pv-dot, body.pdf-mode .pv-line .pv-end { opacity: 1 !important; }
     @media (max-width: 1023px) { .pv-wide { grid-column: auto; } }
     .act-block { margin-top: var(--s-6); min-width: 0; }
+    .int-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--s-5); }
+    .int-card { min-width: 0; border-top: 1px solid var(--ink); padding-top: var(--s-3); }
+    .int-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-2) var(--s-3); margin-bottom: var(--s-3); }
+    .int-total { font-size: var(--t-kpi); font-weight: 400; line-height: 1; letter-spacing: -0.035em; color: var(--ink); display: block; margin: var(--s-2) 0; }
+    .int-sub { font-size: var(--t-label); font-weight: 500; color: var(--ink-2); }
+    .int-legend { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+    .int-legend .hm-ramp-item { font-size: var(--t-micro); }
+    .int-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .int-svg .i-base { stroke: var(--ink); stroke-width: 1.5; }
+    .int-svg .i-grid { stroke: var(--rule); stroke-width: 1; }
+    .int-svg .i-ylab { font-size: 12px; fill: var(--ink-3); text-anchor: end; }
+    .int-svg .i-xlab { font-size: 13px; fill: var(--ink-2); text-anchor: end; dominant-baseline: central; }
+    .int-svg .i-val { font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; }
+    .int-svg .i-area { fill-opacity: .14; }
+    .int-svg .i-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .int-svg .i-areas { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s var(--ease-out); }
+    .int-svg.is-revealed .i-areas { clip-path: inset(0 0 0 0); }
+    .int-svg .i-dot { cursor: pointer; outline: none; stroke-width: 1; opacity: 0; transition: opacity .5s ease .7s, r var(--d-1); }
+    .int-svg.is-revealed .i-dot, .int-svg.is-revealed .i-val { opacity: 1; }
+    .int-svg .i-val { opacity: 0; transition: opacity .5s ease .7s; }
+    .int-svg .i-dot:hover, .int-svg .i-dot:focus-visible { r: 4; }
+    .int-svg .i-dot:focus-visible { stroke: var(--ink); }
+    body.pdf-mode .int-svg .i-areas { clip-path: none !important; transition: none; }
+    body.pdf-mode .int-svg .i-dot, body.pdf-mode .int-svg .i-val { opacity: 1 !important; transition: none; }
     .act-table thead th.is-grp { text-align: center; border-left: 1px solid var(--rule); }
     .act-table thead tr + tr th { border-top: 0; }
     .act-table th.is-sep, .act-table td.is-sep { border-left: 1px solid var(--rule); }
@@ -3291,6 +3315,22 @@
     .hbar.is-dim .hbar-label, .hbar.is-dim .hbar-val { color: var(--ink-3); }
     .hbar.is-pick .hbar-label { font-weight: 700; }
     .hbars-note { margin-top: var(--s-3); }
+    .donut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
+    .donut-svg { flex: 0 0 auto; width: min(100%, 220px); height: auto; overflow: visible; }
+    .donut-track { fill: none; stroke: var(--rule); stroke-width: 30; }
+    .donut-seg { fill: none; stroke-width: 30; --len: 0; stroke-dasharray: 0 var(--c); transition: stroke-dasharray 1s var(--ease-out), opacity var(--d-1); cursor: pointer; outline: none; }
+    .donut.is-revealed .donut-seg { stroke-dasharray: var(--len) var(--c); }
+    .donut-seg:hover, .donut-seg:focus-visible { opacity: .82; }
+    .donut-seg:focus-visible { stroke-width: 34; }
+    .donut-num { font-size: 40px; font-weight: 400; fill: var(--ink); text-anchor: middle; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .donut-cap { font-size: 12px; fill: var(--ink-3); text-anchor: middle; }
+    .donut-legend { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .donut-legend li { display: grid; grid-template-columns: 12px 1fr auto; align-items: baseline; gap: 4px 10px; border-top: 1px solid var(--rule); padding-top: 10px; }
+    .donut-legend .dl-box { width: 12px; height: 12px; align-self: center; }
+    .donut-legend .dl-label { font-size: var(--t-label); font-weight: 500; line-height: 1.35; color: var(--ink); }
+    .donut-legend .dl-val { font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .donut-legend .dl-n { grid-column: 2 / 4; font-size: var(--t-micro); color: var(--ink-3); }
+    body.pdf-mode .donut-seg { stroke-dasharray: var(--len) var(--c) !important; transition: none; }
 
     /* Notas en barras verticales (sabor, compra): cifra a escala de la columna. */
     .rot-bars-stage--rating { height: clamp(220px, 34svh, 300px); }
@@ -3480,7 +3520,7 @@
             <hr class="rule-strong">
             <div class="act-block">
               <h3 class="h3-sub q-title" id="tIntTitle">Interacciones con la campaña por día</h3>
-              <div class="table-scroll"><table class="data-table act-table" id="tInt" aria-labelledby="tIntTitle"></table></div>
+              <div class="int-grid" id="tInt" role="group" aria-labelledby="tIntTitle"></div>
               <div id="tIntNote"></div>
             </div>
           </div>
@@ -3498,7 +3538,7 @@
                 <p class="kicker">03 — Perfil del visitante</p>
                 <h2 class="headline-h2" id="hPro" tabindex="-1">
                   <span class="line"><span class="line-inner">Perfil del visitante</span></span>
-                  <span class="line"><span class="line-inner">del <em>pop-up</em>.</span></span>
+                  <span class="line"><span class="line-inner">del espacio <em>pop-up</em>.</span></span>
                 </h2>
               </div>
               <div class="body-cols">
@@ -3757,9 +3797,9 @@
           <div class="page-right page-headline-first">
             <p class="kicker">09 — Comentarios</p>
             <h2 class="headline-h2" id="h07" tabindex="-1">
-              <span class="line"><span class="line-inner">Lo que añaden</span></span>
-              <span class="line"><span class="line-inner">con sus propias</span></span>
-              <span class="line"><span class="line-inner"><em>palabras</em>.</span></span>
+              <span class="line"><span class="line-inner">Los temas que</span></span>
+              <span class="line"><span class="line-inner">destacan en sus</span></span>
+              <span class="line"><span class="line-inner"><em>comentarios</em>.</span></span>
             </h2>
             <hr class="rule-strong">
             <div class="body-cols">
@@ -8784,7 +8824,7 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
 
     /* ── Interacciones de la campaña en la app ──────────────────── */
     const EVENT_ORDER = ['campaign_viewed', 'button_click'];
-    const EVENT_LABEL = { campaign_viewed: 'Visualizaciones', button_click: 'Clics en el botón' };
+    const EVENT_LABEL = { campaign_viewed: 'Visualizaciones', button_click: 'Clics' };
     const HIDDEN_INTERACTION_DAYS = new Set(['14/12/2026']);
     const evLabel = e => EVENT_LABEL[e] || titleCase(String(e).replace(/_/g, ' '));
     const dayKey = t => { const m = String(t).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${+m[1]}/${+m[2]}/${m[3]}` : (String(t).match(/^(\d{4})-(\d{2})-(\d{2})/) || []).slice(1).reverse().map(Number).join('/'); };
@@ -9123,7 +9163,7 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
       Object.assign(C, {
         stackTitle: Q.know.t, stackCat: 'Respuestas',
         stackDesc: 'Barra 100 % apilada: ' + ds.sampleFunction.map(x => `${x.name} ${x.value} %`).join(', ') + '.',
-        cap02a: `Barra 100 %. Base: ${WHO.all} (${fmt(kn.base)}).`
+        cap02a: `Barra 100 %.`
       });
 
       /* 11 · Recomendación: NPS por segmento (sólo quienes probaron el ron). */
@@ -9341,7 +9381,7 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
     /* Pie de base: quién contesta según los saltos y respuestas fuera de flujo. */
     function baseTxt(k, rows, base) {
       const off = offFlow(k, rows);
-      return `Base: ${whoOf(k)} (${fmt(base)}).` + (off ? ` Incluye ${fmt(off)} ${off === 1 ? 'respuesta que no encaja' : 'respuestas que no encajan'} con los saltos del cuestionario.` : '') + ' ';
+      return (off ? `Incluye ${fmt(off)} ${off === 1 ? 'respuesta que no encaja' : 'respuestas que no encajan'} con los saltos del cuestionario. ` : '');
     }
 
     /* Barras horizontales: etiqueta y cifra encima, barra a escala del valor
@@ -9365,6 +9405,45 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
       if (opts.note) kids.push(el('p', { class: 'mono-meta hbars-note', text: opts.note }));
       host.replaceChildren(...kids);
       return { reveal: () => list.classList.add('is-revealed') };
+    }
+
+    /* Anillo (donut): un segmento por respuesta, cifra del líder al centro y leyenda
+       con porcentaje y respuestas. items: { label, value, pct, color }. */
+    function renderDonut(host, items, opts = {}) {
+      const total = items.reduce((a, i) => a + i.value, 0) || 1;
+      const R = 78, M = 110, C = 2 * Math.PI * R;
+      const live = items.filter(i => i.value > 0), gap = live.length > 1 ? 2.5 : 0;
+      const lead = items.reduce((b, i) => i.value > b.value ? i : b, items[0]);
+      const wrap = el('div', { class: 'donut' + (REDUCED_MOTION ? ' is-revealed' : ''), role: 'group', 'aria-label': opts.ariaLabel || 'Gráfico de anillo' });
+      const chart = svg('svg', { class: 'donut-svg', viewBox: '0 0 220 220', role: 'presentation' });
+      chart.appendChild(svg('circle', { class: 'donut-track', cx: M, cy: M, r: R }));
+      let acc = 0;
+      items.forEach((it, i) => {
+        if (!it.value) return;
+        const len = it.value / total * C;
+        const seg = svg('circle', { class: 'donut-seg', cx: M, cy: M, r: R, stroke: it.color, transform: `rotate(-90 ${M} ${M})`, 'stroke-dashoffset': (-(acc + gap / 2)).toFixed(2), tabindex: 0, role: 'img', 'aria-label': `${it.label}: ${fmt(it.pct)} % (${fmt(it.value)} respuestas)`, style: `--len:${Math.max(len - gap, 0.5).toFixed(2)};--c:${C.toFixed(2)};transition-delay:${REDUCED_MOTION ? 0 : i * 120}ms` });
+        const info = () => ({ cat: it.label, val: `${fmt(it.pct)} %`, sub: `${fmt(it.value)} respuestas` });
+        seg.addEventListener('pointerenter', p => tooltipController.show(seg, info(), p));
+        seg.addEventListener('pointermove', p => tooltipController.show(seg, info(), p));
+        seg.addEventListener('pointerleave', tooltipController.hide);
+        seg.addEventListener('focus', () => tooltipController.show(seg, info()));
+        seg.addEventListener('blur', tooltipController.hide);
+        chart.appendChild(seg);
+        acc += len;
+      });
+      const cap = lead.label.length > 20 ? lead.label.slice(0, 19) + '…' : lead.label;
+      chart.appendChild(svg('text', { class: 'donut-num', x: M, y: M + 8, text: pf(lead.pct) }));
+      chart.appendChild(svg('text', { class: 'donut-cap', x: M, y: M + 30, text: cap }));
+      const legend = el('ul', { class: 'donut-legend' });
+      items.forEach(it => legend.appendChild(el('li', {}, [
+        el('span', { class: 'dl-box', style: `background:${it.color}`, 'aria-hidden': 'true' }),
+        el('span', { class: 'dl-label', text: it.label }),
+        el('span', { class: 'dl-val num', text: it.value > 0 && it.pct === 0 ? '<1' + NB + '%' : pf(it.pct) }),
+        el('span', { class: 'dl-n', text: `${fmt(it.value)} respuestas` })
+      ])));
+      wrap.append(chart, legend);
+      host.replaceChildren(wrap);
+      return { reveal: () => wrap.classList.add('is-revealed') };
     }
 
     /* Una pregunta en su ficha: barras verticales si es nota, horizontales
@@ -9408,7 +9487,7 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
         if (opts.colorFor) color = opts.colorFor(r.label, i) || color;
         return { label: r.label, value: r.value, pct: shares[i], color };
       });
-      const api = renderHBars(host, items, { ariaLabel: Q[k].t, note: opts.note || (a.multi ? 'Respuesta múltiple: cada persona puede marcar varias opciones, así que los porcentajes suman más de 100.' : '') });
+      const api = (opts.donut ? renderDonut : renderHBars)(host, items, { ariaLabel: Q[k].t, note: opts.note || (a.multi ? 'Respuesta múltiple: cada persona puede marcar varias opciones, así que los porcentajes suman más de 100.' : '') });
       renderFigureCaption(capId, {
         fig,
         caption: (pre + (opts.capTail || '') + (a.multi ? `${fmt(a.picks)} menciones.` : '')).trim(),
@@ -9481,12 +9560,13 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
     }
 
     /* ── 08 · Comentarios abiertos (P9): temas y citas ───────────── */
+    /* P9 sólo recoge a quienes marcaron «Otra» en P8 */
+    /* Se conservan todas sus respuestas (también «Nada más que añadir» y las que no se entienden, como «Otros comentarios»). */
+    const otherRows = () => viewRows()
+      .filter(r => partsOf(cell(r, Q.liked.col)).some(p => /^otr[oa]s?\b/i.test(p)) && r.raw[Q.other.col])
+      .map(r => cell(r, Q.other.col) ? r : Object.assign({}, r, { v: Object.assign({}, r.v, { [Q.other.col]: 'Otros comentarios' }) }));
     function renderOther() {
-      /* P9 sólo recoge a quienes marcaron «Otra» en P8 */
-      /* Se conservan todas sus respuestas (también «Nada más que añadir» y las que no se entienden, como «Otros comentarios»). */
-      const rows = viewRows()
-        .filter(r => partsOf(cell(r, Q.liked.col)).some(p => /^otr[oa]s?\b/i.test(p)) && r.raw[Q.other.col])
-        .map(r => cell(r, Q.other.col) ? r : Object.assign({}, r, { v: Object.assign({}, r.v, { [Q.other.col]: 'Otros comentarios' }) }));
+      const rows = otherRows();
       const api = renderQuestion('other', 'chartOther', 'capOther', 'FIG. 08', {
         rows,
         capTail: 'Comentarios abiertos agrupados por temas a partir de sus palabras clave; los que no se entienden quedan fuera. ',
@@ -9496,7 +9576,7 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
         .filter(x => x.t && x.th)
         .map(x => x.t.replace(/\s+/g, ' ').trim()).filter((t, i, arr) => arr.indexOf(t) === i).slice(0, 8);
       /* Ocultos a petición: «En sus palabras» y la tabla de respuestas de «Otra». Poner a true para mostrarlos. */
-      const SHOW_OTHER_DETAIL = true;
+      const SHOW_OTHER_DETAIL = false;
       setHTML('verbOther', SHOW_OTHER_DETAIL && quotes.length ? `<p class="micro-upper verbatims-head">En sus palabras</p><ul class="verbatims">${quotes.map(q => `<li>«${esc(q)}»</li>`).join('')}</ul>` : '');
       /* Tabla con las respuestas de «Otra» y su clasificación, sin las de «Nada más que añadir» (respeta los filtros). */
       const all = rows.filter(r => r.raw[Q.other.col])
@@ -9540,29 +9620,83 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
       }
       const ev = INT.events, U = e => INT.uniq[e] || 0;
       const tot = e => INT.days.reduce((a, d) => a + ((d.ev[e] || [0])[0] || 0), 0);
-      const th = (t, cls = '', extra = '') => `<th scope="col" class="${cls}"${extra}>${esc(t)}</th>`;
-      const td = (v, cls = 'is-num') => `<td class="${cls}">${v}</td>`;
-      const h1 = `<tr><th scope="col" rowspan="2">Fecha</th>${ev.map(e => `<th scope="colgroup" colspan="2" class="is-grp">${esc(evLabel(e))}</th>`).join('')}</tr>`;
-      const h2 = '<tr>' + ev.map(e => th('Eventos', 'is-num is-sep') + th(e === 'campaign_viewed' ? 'Impresiones únicas' : 'Usuarios únicos', 'is-num')).join('') + '</tr>';
-      const body = INT.days.map(d => `<tr><th scope="row">${esc(d.d)}</th>` + ev.map(e => { const x = d.ev[e] || [0, 0]; return td(fmt(x[0]), 'is-num is-sep') + td(fmt(x[1])); }).join('') + '</tr>').join('');
-      const foot = '<tr><th scope="row">Total</th>' + ev.map(e => td(fmt(tot(e)), 'is-num is-sep') + td(fmt(U(e)))).join('') + '</tr>';
-      if (table) table.innerHTML = nbhHTML(`<thead>${h1}${h2}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot>`);
+      const uLab = e => e === 'campaign_viewed' ? 'Impresiones únicas' : 'Usuarios únicos';
+      if (table) {
+        table.replaceChildren();
+        ev.forEach(e => {
+          const card = el('div', { class: 'int-card' });
+          card.innerHTML = nbhHTML(`<div class="int-head"><div><span class="micro-upper">${esc(evLabel(e))}</span><span class="int-total num">${fmt(tot(e))}</span><span class="int-sub">eventos · ${fmt(U(e))} ${e === 'campaign_viewed' ? 'impresiones únicas' : 'usuarios únicos'}</span></div>`
+            + `<div class="int-legend"><span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet)"></span>Eventos</span><span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--vermilion)"></span>${esc(uLab(e))}</span></div></div>`);
+          const days = INT.days, n = days.length;
+          const peak = Math.max(1, ...days.map(d => (d.ev[e] || [0, 0])[0]));
+          const step = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000].find(v => peak / v <= 4) || Math.pow(10, Math.ceil(Math.log10(peak / 4)));
+          const yMax = Math.ceil(peak / step) * step || step;
+          const W = 560, H = 356, L = 56, R = 12, T = 28, B = 80, base = H - B, slot = (W - L - R) / n;
+          const chart = svg('svg', { class: 'int-svg' + (REDUCED_MOTION ? ' is-revealed' : ''), viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': `${evLabel(e)} por día: ` + days.map(d => { const x = d.ev[e] || [0, 0]; return `${d.d} ${fmt(x[0])} eventos, ${fmt(x[1])} ${uLab(e).toLowerCase()}`; }).join('; ') });
+          const px = 44, xs =i => n > 1 ? L + px + (W - L - R - 2 * px) * i / (n - 1) : L + (W - L - R) / 2;
+          const sy = v => base - v / yMax * (base - T);
+          for (let v = 0; v <= yMax; v += step) {
+            const y = sy(v);
+            chart.appendChild(svg('line', { class: v === 0 ? 'i-base' : 'i-grid', x1: L, y1: y.toFixed(1), x2: W - R, y2: y.toFixed(1) }));
+            chart.appendChild(svg('text', { class: 'i-ylab', x: L - 8, y: (y + 4).toFixed(1), text: fmt(v) }));
+          }
+          const series = [[0, 'Eventos', 'var(--violet)'], [1, uLab(e), 'var(--vermilion)']];
+          const pts = k => days.map((d, i) => [xs(i), sy((d.ev[e] || [0, 0])[k])]);
+          const line = P => P.map((q, i) => { if (!i) return `M${q[0].toFixed(1)},${q[1].toFixed(1)}`; const m = (P[i - 1][0] + q[0]) / 2; return `C${m.toFixed(1)},${P[i - 1][1].toFixed(1)} ${m.toFixed(1)},${q[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`; }).join(' ');
+          const areas = svg('g', { class: 'i-areas' });
+          series.forEach(([k, , color]) => {
+            const P = pts(k);
+            if (n > 1) areas.appendChild(svg('path', { class: 'i-area', d: `${line(P)} L${P[n - 1][0].toFixed(1)},${base} L${P[0][0].toFixed(1)},${base} Z`, fill: color }));
+            areas.appendChild(svg('path', { class: 'i-line', d: n > 1 ? line(P) : `M${(P[0][0] - 24).toFixed(1)},${P[0][1].toFixed(1)} H${(P[0][0] + 24).toFixed(1)}`, stroke: color }));
+          });
+          chart.appendChild(areas);
+          days.forEach((d, i) => {
+            const x = d.ev[e] || [0, 0], cx = xs(i);
+            const dm = String(d.d).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/), dl = dm ? `${dm[1].padStart(2, '0')}/${dm[2].padStart(2, '0')}/${dm[3].slice(2)}` : String(d.d), ly0 = base + 12;
+            chart.appendChild(svg('text', { class: 'i-xlab', x: cx.toFixed(1), y: ly0, transform: `rotate(-90 ${cx.toFixed(1)} ${ly0})`, text: dl }));
+            series.forEach(([k, name, color]) => {
+              const v = x[k], y = sy(v);
+              const dot = svg('circle', { class: 'i-dot', cx: cx.toFixed(1), cy: y.toFixed(1), r: 2.5, fill: color, stroke: color, tabindex: 0, role: 'img', 'aria-label': `${d.d}, ${name}: ${fmt(v)}` });
+              const info = () => ({ cat: `${d.d} · ${evLabel(e)}`, val: `${fmt(v)} ${name.toLowerCase()}`, sub: k === 1 && x[1] ? `${(x[0] / x[1]).toFixed(1).replace('.', ',')} eventos por usuario` : '' });
+              dot.addEventListener('pointerenter', p => tooltipController.show(dot, info(), p));
+              dot.addEventListener('pointermove', p => tooltipController.show(dot, info(), p));
+              dot.addEventListener('pointerleave', tooltipController.hide);
+              dot.addEventListener('focus', () => tooltipController.show(dot, info()));
+              dot.addEventListener('blur', tooltipController.hide);
+              chart.appendChild(dot);
+              const ly = k === 0 ? y - 12 : Math.min(base - 6, y + 22);
+              chart.appendChild(svg('text', { class: 'i-val', x: cx.toFixed(1), y: ly.toFixed(1), text: fmt(v) }));
+            });
+          });
+          card.appendChild(chart);
+          table.appendChild(card);
+          if (REDUCED_MOTION) return;
+          const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { chart.classList.add('is-revealed'); io.disconnect(); } }, { threshold: 0.2 });
+          io.observe(chart);
+        });
+      }
       const viewers = U('campaign_viewed'), uniqueClicks = U('button_click');
       const impressions = tot('campaign_viewed'), clickEvents = tot('button_click');
       const surveys = STORE.state === 'ok' ? STORE.rows.length : null;
       const kp = [
         [fmt(impressions), 'impresiones · visualizaciones totales'],
         [fmt(viewers), 'alcance · impresiones únicas (usuarios que vieron la campaña)'],
-        [fmt(clickEvents), `clics en el botón · ${fmt(uniqueClicks)} usuarios únicos`],
+        [fmt(clickEvents), `clics · ${fmt(uniqueClicks)} usuarios únicos`],
         [pf(pct(clickEvents, impressions), 1), 'CTR · clics / impresiones']
       ];
       setHTML('actKpis', kp.map(([v, c]) => `<div class="kpi-cell"><span class="kpi-num num">${v}</span><span class="kpi-cap">${c}</span></div>`).join(''));
       const lastDay = dayKey(INT.last);
       setHTML('pActA', `Entre el ${esc(INT.first)} y el ${esc(lastDay)}, la campaña alcanzó ${fmt(viewers)} usuarios únicos y generó ${fmt(impressions)} impresiones. `
-        + `${fmt(clickEvents)} clics en el botón provinieron de ${fmt(uniqueClicks)} usuarios únicos (CTR ${pf(pct(clickEvents, impressions), 1)}).`);
+        + `${fmt(clickEvents)} clics provinieron de ${fmt(uniqueClicks)} usuarios únicos (CTR ${pf(pct(clickEvents, impressions), 1)}).`);
       setHTML('pActB', (surveys !== null ? `${fmt(surveys)} participantes completaron la encuesta tras su visita al salón. ` : '')
         + `Son datos operativos de la app: no cambian con los filtros de la encuesta.`);
-      setHTML('tIntNote', `<div class="fig-caption"><div class="fig-meta"><span class="micro-upper">FIG. 02</span><span class="fig-text">${esc(`Interacciones por día: eventos y usuarios únicos; en visualizaciones, usuarios únicos = impresiones únicas. Datos de la hoja de interacciones hasta el ${INT.last}${INT.src === 'snapshot' ? ` (copia del ${SNAPSHOT_DATE}: la hoja no responde)` : ''}.`)}</span></div></div>`);
+      renderFigureCaption('tIntNote', {
+        fig: 'FIG. 02',
+        caption: `Interacciones por día: eventos y usuarios únicos; en visualizaciones, usuarios únicos = impresiones únicas. Datos de la hoja de interacciones hasta el ${INT.last}${INT.src === 'snapshot' ? ` (copia del ${SNAPSHOT_DATE}: la hoja no responde)` : ''}.`,
+        cols: [{ label: 'Fecha', num: false }].concat(ev.flatMap(e => [{ label: `${evLabel(e)} · eventos`, num: true }, { label: `${evLabel(e)} · ${uLab(e).toLowerCase()}`, num: true }])),
+        rows: INT.days.map(d => [d.d].concat(ev.flatMap(e => { const x = d.ev[e] || [0, 0]; return [fmt(x[0]), fmt(x[1])]; })))
+          .concat([['Total'].concat(ev.flatMap(e => [fmt(tot(e)), fmt(U(e))]))])
+      });
     }
 
     /* ── Cifra destacada de cada ficha ───────────────────────────── */
@@ -9679,14 +9813,19 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
       } else { setLead('leadLiked', '—', ''); setHTML('p06b', emptyNote('liked')); }
 
       /* 08 · Comentarios abiertos */
-      const ot = analyze('other', rows);
-      const nothing = rows.filter(r => cell(r, Q.other.col) === NOTHING).length;
+      const ot = analyze('other', otherRows());
       if (ot.base) {
-        setHTML('p07a', ot.base > nothing
-          ? 'Las respuestas abiertas aportan matices sobre la experiencia en el salón y el producto.'
-          : 'No hay comentarios con contenido en la vista activa.');
-        const withText = ot.base - nothing;
-        setHTML('p07b', withText > 0 ? `${fmt(withText)} ${withText === 1 ? 'persona aporta' : 'personas aportan'} un comentario con contenido; los porcentajes del gráfico se calculan sobre esa base.` : '');
+        const sh = ot.multi ? ot.list.map(r => Math.round(pct(r.value, ot.base))) : roundTo100(ot.list.map(r => r.value));
+        const themes = ot.list.map((r, i) => ({ r, s: sh[i] })).filter(x => !REST_RE.test(x.r.label) && x.r.label !== NOTHING && x.r.label !== 'Otros comentarios');
+        const share = lbl => { const k = ot.list.findIndex(r => r.label === lbl); return k < 0 ? 0 : sh[k]; };
+        const nothing = share(NOTHING), misc = share('Otros comentarios');
+        if (themes.length) {
+          const [t1, t2] = themes;
+          setHTML('p07a', `${Q_(t1.r.label)} es el tema que más se repite: ${pf(t1.s)} de los comentarios (${fmt(t1.r.value)} de ${fmt(ot.base)}).`
+            + (t2 ? ` Le sigue ${Q_(lc1(t2.r.label))}, con ${pf(t2.s)}.` : ''));
+        } else setHTML('p07a', 'Ningún tema destaca entre los comentarios de la vista activa.');
+        setHTML('p07b', `Comentan ${fmt(ot.base)} ${ot.base === 1 ? 'persona, que marcó' : 'personas, que marcaron'} «Otra» al indicar lo que más les gustó.`
+          + (nothing ? ` ${pf(nothing)} no añade nada más.` : '') + (misc ? ` ${pf(misc)} deja un comentario que no se puede clasificar.` : ''));
       } else { setHTML('p07a', emptyNote('other')); setHTML('p07b', ''); }
 
       /* 09 · Posicionamiento e intención de compra */
@@ -9930,11 +10069,13 @@ ff43d93a-5568-48ab-bf07-da2f472824d4,21/12/2026,F,53,madrid
       /* P5 y P6 sólo para quienes contestaron «miniatura» en P4 (P6, además, quienes aún no la probaron) */
       const triedApi = guard('prueba', () => renderQuestion('tried', 'chartTried', 'capTried', 'FIG. 06A', {
         rows: viewRows().filter(isMini),
+        donut: true,
         /* --vermilion es el azul de marca y --violet el rojo */
         colorFor: l => YES_RE.test(l) ? 'var(--vermilion)' : 'var(--violet)'
       }), 'chartTried');
       const intentApi = guard('intención de probar', () => renderQuestion('intent', 'chartIntent', 'capIntent', 'FIG. 06B', {
         rows: viewRows().filter(r => isMini(r) && triedNo(r)),
+        donut: true,
         /* dos rojos: el intenso y el claro */
         colorFor: (_, i) => i === 0 ? 'var(--violet)' : 'var(--violet-tint)'
       }), 'chartIntent');
